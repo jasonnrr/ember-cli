@@ -1,3 +1,6 @@
 #!/usr/bin/env node
 
-console.log('Oh, hey it\'s Tomster.\nI\'m on vacation. Come back some other time :)');
+process.title = 'ember';
+
+var cli = require('../lib/cli/main');
+cli();
