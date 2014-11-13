@@ -10,10 +10,18 @@ describe('test', function() {
   it('transforms the options and invokes testem properly', function() {
     subject = new TestTask({
       project: new MockProject(),
-      invokeTestem: function(options) {
-        assert.equal(options.file, 'blahzorz.conf');
-        assert.equal(options.port, 123324);
-        assert.equal(options.cwd, 'blerpy-derpy');
+      addonMiddlewares: function() {
+        return ['middleware1', 'middleware2'];
+      },
+      testem: {
+        startCI: function(options, cb) {
+          assert.equal(options.file, 'blahzorz.conf');
+          assert.equal(options.port, 123324);
+          assert.equal(options.cwd, 'blerpy-derpy');
+          assert.deepEqual(options.middleware, ['middleware1', 'middleware2']);
+          cb(0);
+        },
+        app: { reporter: { total: 1 } }
       }
     });
 
@@ -24,4 +32,3 @@ describe('test', function() {
     });
   });
 });
-
