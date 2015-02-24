@@ -38,5 +38,18 @@ module.exports = {
     }
 
     return entityName;
+  },
+
+  locals: function(options) {
+    var fileName = options.dasherizedModuleName;
+    var pathName = 'templates/components';
+
+    if (options.pod) {
+      fileName = 'template';
+      pathName = path.join(options.podPath, 'components', options.dasherizedModuleName);
+    }
+    return {
+      templatePath: pathName + fileName
+    };
   }
 };
