@@ -1,5 +1,6 @@
 var Blueprint   = require('../../lib/models/blueprint');
 var SilentError = require('../../lib/errors/silent');
+var stringUtil  = require('../../lib/utilities/string');
 var path        = require('path');
 
 module.exports = {
@@ -38,5 +39,16 @@ module.exports = {
     }
 
     return entityName;
+  },
+
+  locals: function(options) {
+    var templatePath = '../templates/components/' + stringUtil.dasherize(options.entity.name);
+
+    if (options.pod) {
+      templatePath = './template';
+    }
+    return {
+      templatePath: templatePath
+    };
   }
 };
