@@ -12,8 +12,8 @@
           "isBaseBlueprint": true,
           "options": [
             "--yarn",
-            "--ci-provider=github",
-            "--embroider"
+            "--embroider",
+            "--ci-provider=github"
           ]
         }
       ]
