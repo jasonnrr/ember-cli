@@ -10,7 +10,7 @@
   "dependencies": {
     "chalk": "^5.6.2",
     "diff": "^7.0.0",
-    "isbinaryfile": "^5.0.7",
+    "isbinaryfile": "^6.0.0",
     "lodash": "^4.17.23",
     "promise.hash.helper": "^1.0.8",
     "quick-temp": "^0.1.9",
